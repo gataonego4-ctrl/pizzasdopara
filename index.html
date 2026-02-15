@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIZZAS DO PARÁ - O Sabor da Amazônia</title>
+    <style>
+        :root { --red: #c0392b; --green: #27ae60; --yellow: #f1c40f; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f4f4f4; text-align: center; color: #333; }
+        
+        /* SITE DA PIZZARIA (DISFARCE) */
+        header { background: var(--red); color: white; padding: 30px; border-bottom: 5px solid var(--yellow); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .container { max-width: 500px; margin: 0 auto; padding: 20px; }
+        .card { background: white; margin: 20px 0; padding: 25px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #ddd; }
+        .btn { background: var(--green); color: white; border: none; padding: 15px; border-radius: 8px; cursor: pointer; font-size: 1.1em; width: 100%; font-weight: bold; transition: 0.3s; }
+        .btn:hover { background: #219150; }
+        .pizza-img { font-size: 50px; margin-bottom: 10px; }
+
+        /* MODAL DO CÓDIGO */
+        #modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(5px); }
+        .modal-box { background: white; padding: 30px; border-radius: 15px; width: 85%; max-width: 320px; text-align: center; }
+        input { width: 100%; padding: 12px; margin: 15px 0; border: 2px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; text-align: center; }
+
+        /* O CHAT (ESCONDIDO) */
+        #chat-container { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 2000; }
+        iframe { width: 100%; height: 100%; border: none; }
+        
+        /* BOTÃO DE SAIR RÁPIDO */
+        .panic-button { position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.1); border: none; padding: 5px; border-radius: 5px; cursor: pointer; z-index: 3000; }
+    </style>
+</head>
+<body>
+
+    <div id="pagina-principal">
+        <header>
+            <h1>🍕 PIZZAS DO PARÁ</h1>
+            <p>O melhor Tucupi da Região!</p>
+        </header>
+        
+        <div class="container">
+            <div class="card">
+                <div class="pizza-img">🍃</div>
+                <h3>Pizza de Jambu</h3>
+                <p>Com queijo do Marajó e camarão regional.</p>
+                <button class="btn" onclick="mostrarModal()">FAZER PEDIDO</button>
+            </div>
+
+            <div class="card">
+                <div class="pizza-img">🥩</div>
+                <h3>Pizza de Charque</h3>
+                <p>O clássico com banana da terra frita.</p>
+                <button class="btn" onclick="mostrarModal()">FAZER PEDIDO</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal">
+        <div class="modal-box">
+            <h3>Cupom de Desconto</h3>
+            <p>Insira seu código promocional:</p>
+            <input type="text" id="codigo" placeholder="Digite aqui...">
+            <button class="btn" onclick="verificar()">VALIDAR CUPOM</button>
+            <p onclick="fecharModal()" style="color: #999; cursor: pointer; margin-top: 15px; font-size: 14px;">Voltar ao cardápio</p>
+        </div>
+    </div>
+
+    <div id="chat-container">
+        <button class="panic-button" onclick="location.reload()">FECHAR CHAT</button>
+        <iframe src="https://tlk.io/pizzaria-secreta-para-2026"></iframe>
+    </div>
+
+    <script>
+        function mostrarModal() { document.getElementById('modal').style.display = 'flex'; }
+        function fecharModal() { document.getElementById('modal').style.display = 'none'; }
+        
+        function verificar() {
+            const segredo = document.getElementById('codigo').value.trim().toLowerCase();
+            if (segredo === 'vacation') {
+                document.getElementById('chat-container').style.display = 'block';
+                document.getElementById('pagina-principal').style.display = 'none';
+                document.getElementById('modal').style.display = 'none';
+            } else {
+                alert("Cupom inválido ou expirado! Tente 'PIZZA10'.");
+            }
+        }
+    </script>
+</body>
+</html>
